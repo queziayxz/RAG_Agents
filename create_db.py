@@ -16,7 +16,6 @@ def create_db():
     
     # 2 - separa os documentos em chunks
     chunks = split_chunks(documents);
-    # print(len(chunks));
     
     # 3 - vetoriza os chunks
     vectorize_chunks(chunks);
@@ -46,12 +45,14 @@ def split_chunks(documents):
     return chunks;
 
 def vectorize_chunks(chunks):
-    embedding = Chroma(
-        collection_name="RAG_PDF",
-        embedding_function=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001"), # verificar os diferentes modelos
-        persist_directory="db"
-    )
-    db = embedding.from_documents(documents=chunks);
+    # embedding = Chroma(
+    #     collection_name="RAG_PDF",
+    #     embedding_function=GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001"), # verificar os diferentes modelos
+    #     persist_directory="db"
+    # )
+    embedding = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001");
+    db = Chroma.from_documents(documents=chunks, embedding=embedding, persist_directory="db");
+    # print(db[:3]);
 
 create_db();
 
